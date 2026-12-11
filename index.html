@@ -159,18 +159,18 @@
       <!-- Calendar Controls (Month / Week Selector) -->
       <div id="calendar-card" class="bg-white rounded-2xl p-3.5 shadow-sm border border-slate-100">
         <div class="flex items-center justify-between mb-2.5">
-          <div class="flex items-center gap-2">
-            <h2 id="calendar-title" class="text-base font-bold text-slate-900">2026년 10월</h2>
-            <button id="btn-calendar-view-mode" type="button" class="text-xs font-bold px-2 py-0.5 rounded-lg bg-slate-100 text-slate-700 border border-slate-200 flex items-center gap-0.5 active:scale-95 transition-transform" title="월간/주간 전환">
+          <div class="flex items-center gap-2 min-w-0">
+            <h2 id="calendar-title" class="text-base font-bold text-slate-900 whitespace-nowrap tracking-tight">2026년 10월</h2>
+            <button id="btn-calendar-view-mode" type="button" class="text-xs font-bold px-2 py-0.5 rounded-lg bg-slate-100 text-slate-700 border border-slate-200 flex items-center gap-0.5 active:scale-95 transition-transform whitespace-nowrap" title="월간/주간 전환">
               <span>📅</span> <span>월간</span>
             </button>
           </div>
-          <div class="flex items-center space-x-1">
-            <button id="btn-prev-month" type="button" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-600 active:scale-95 transition-transform" title="이전">
+          <div class="flex items-center space-x-1 shrink-0">
+            <button id="btn-prev-month" type="button" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-600 active:scale-95 transition-transform shrink-0" title="이전">
               <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
             </button>
-            <button id="btn-today-month" type="button" class="px-2.5 py-1 text-xs font-medium rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 active:scale-95 transition-transform">오늘</button>
-            <button id="btn-next-month" type="button" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-600 active:scale-95 transition-transform" title="다음">
+            <button id="btn-today-month" type="button" class="px-2.5 py-1 text-xs font-medium rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 active:scale-95 transition-transform whitespace-nowrap shrink-0">오늘</button>
+            <button id="btn-next-month" type="button" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-600 active:scale-95 transition-transform shrink-0" title="다음">
               <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
             </button>
           </div>
@@ -197,9 +197,8 @@
         </div>
 
         <!-- Swipe Hint (Shown in Week View) -->
-        <div id="calendar-swipe-hint" class="hidden flex items-center justify-between text-[10px] text-pink-700 bg-pink-50/80 border border-pink-100 rounded-lg px-2.5 py-1 my-1">
+        <div id="calendar-swipe-hint" class="hidden flex items-center justify-center text-[10px] text-pink-700 bg-pink-50/80 border border-pink-100 rounded-lg px-2.5 py-1 my-1">
           <span class="flex items-center gap-1"><span>👉</span> <span>오른쪽으로 스와이프하면 월간으로 돌아갑니다</span></span>
-          <span class="text-[9px] text-slate-400">또는 '월간 보기' 터치</span>
         </div>
 
         <!-- Day Names Header -->
@@ -222,11 +221,11 @@
       <!-- Selected Date Detail Card (Displayed right below 1-row weekly calendar in Week mode) -->
       <div id="selected-date-card" class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 space-y-3 hidden animate-in fade-in duration-150">
         <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
-          <div class="flex items-center gap-2">
-            <span id="detail-date-display" class="font-bold text-slate-900 text-sm">10월 28일 (화)</span>
-            <span id="detail-score-badge" class="px-2 py-0.5 rounded-full text-xs font-bold bg-[#ffddff] text-slate-900 border border-pink-200">★ 5.0</span>
+          <div class="flex items-center gap-2 min-w-0">
+            <span id="detail-date-display" class="font-bold text-slate-900 text-sm whitespace-nowrap">10월 28일 (화)</span>
+            <span id="detail-score-badge" class="px-2 py-0.5 rounded-full text-xs font-bold bg-[#ffddff] text-slate-900 border border-pink-200 whitespace-nowrap">★ 5.0</span>
           </div>
-          <p id="detail-summary-text" class="text-xs text-slate-500">총 2끼 식사 기록됨 (밀어서 삭제)</p>
+          <p id="detail-summary-text" class="text-xs text-slate-500 whitespace-nowrap">총 2끼 식사 기록됨 (밀어서 삭제)</p>
         </div>
 
         <!-- Meals List for Selected Date -->
@@ -251,12 +250,6 @@
           </div>
         </div>
       </div>
-
-
-
-    
-
-
 
     </section>
 
@@ -410,7 +403,7 @@
     </div>
   </div>
 
-  <!-- MODAL 1: ADD / EDIT MEAL (Feature 2 with Photo Upload & LocalStorage) -->
+  <!-- MODAL 1: ADD / EDIT MEAL (Feature 2 with Photo Upload & IndexedDB Large Storage) -->
   <div id="modal-meal" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4 hidden">
     <div class="bg-white w-full max-w-md max-h-[92vh] rounded-t-3xl sm:rounded-3xl overflow-hidden flex flex-col shadow-2xl animate-in slide-in-from-bottom duration-200">
       
@@ -420,7 +413,7 @@
           <span class="text-xl">🥗</span>
           <div>
             <h3 id="modal-meal-title" class="text-sm font-bold text-slate-900">식단 기록하기</h3>
-            <p class="text-[11px] text-slate-500">사진을 올리면 AI가 재료·분류·별점을 100% 자동 채점합니다</p>
+            <p class="text-[11px] text-slate-500">사진을 올리면 촬영 일시·시간이 자동 반영됩니다</p>
           </div>
         </div>
         <button id="btn-close-modal-meal" class="p-1 rounded-full text-slate-400 hover:text-slate-600">
@@ -456,7 +449,7 @@
                   <span id="fav-text">즐겨찾기 추가</span>
                 </button>
               </div>
-              <input id="input-meal-name" type="text" placeholder="음식 이름을 입력하세요 (사진 터치 시 AI 자동)" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-xs focus:outline-none focus:border-pink-300 font-medium">
+              <input id="input-meal-name" type="text" placeholder="음식 이름을 입력하세요" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-xs focus:outline-none focus:border-pink-300 font-medium">
             </div>
           </div>
 
@@ -522,7 +515,7 @@
           </div>
         </div>
 
-        <!-- Gemini Vision API Key Setting Toggle (For 100% perfect Vision recognition) -->
+        <!-- Gemini Vision API Key Setting Toggle -->
         <div class="pt-1 border-t border-slate-100 flex items-center justify-between">
           <button id="btn-toggle-gemini-key" type="button" class="text-[10px] text-slate-400 hover:text-pink-600 font-medium flex items-center gap-1">
             <span>🔑</span> <span>Gemini Vision AI 직접 연동 (선택사항)</span>
@@ -530,7 +523,7 @@
         </div>
         <div id="gemini-key-box" class="mt-1.5 p-2.5 bg-slate-100 rounded-xl space-y-1.5 hidden">
           <div class="text-[10px] text-slate-600 leading-tight">
-            Google AI Studio 무료 API 키를 등록하시면 실제 Gemini Vision이 사진을 100% 정밀 판별합니다:
+            Google AI Studio 무료 API 키를 등록하시면 실제 Gemini Vision이 사진을 정밀 판별합니다:
           </div>
           <div class="flex gap-1.5">
             <input id="input-gemini-key" type="password" placeholder="AIzaSy... (Gemini API Key)" class="flex-1 bg-white border border-slate-200 rounded-lg px-2 py-1 text-[11px]">
@@ -540,7 +533,7 @@
 
         <!-- Meal Type Selector (Meal vs Snack) -->
         <div>
-          <label class="block text-slate-700 font-bold mb-1">분류 (AI 자동 판별)</label>
+          <label class="block text-slate-700 font-bold mb-1">분류</label>
           <div class="grid grid-cols-2 gap-2">
             <button id="btn-type-meal" type="button" class="py-2 rounded-xl border-2 border-pink-300 bg-emerald-50 text-slate-800 font-bold text-center">
               🍽️ 일반 식사
@@ -551,12 +544,10 @@
           </div>
         </div>
 
-
-
         <!-- Anti-inflammatory Criteria Checklist -->
         <div class="space-y-2 bg-slate-50 p-3 rounded-2xl border border-slate-200">
           <div class="text-[11px] font-bold text-slate-700 flex items-center justify-between">
-            <span>나의 안티인플람 채점 기준</span>
+            <span>나의 식단 채점 기준</span>
             <span class="text-slate-400 font-normal text-[10px]">조건 체크 시 자동 계산</span>
           </div>
 
@@ -613,8 +604,6 @@
             ★ 5.0
           </div>
         </div>
-
-
 
       </div>
 
@@ -683,11 +672,11 @@
           </div>
           <div class="flex items-center justify-between text-[11px]">
             <span class="font-medium text-slate-500">저장 방식</span>
-            <span class="font-bold text-emerald-600">내 폰 로컬 저장 (안전한 개인 소장)</span>
+            <span id="settings-storage-mode" class="font-bold text-emerald-600">내 폰 대용량 로컬 DB (IndexedDB · 용량 확장)</span>
           </div>
           <div class="flex items-center justify-between text-[11px]">
             <span class="font-medium text-slate-500">앱 버전</span>
-            <span class="font-bold text-slate-700">v1.3</span>
+            <span class="font-bold text-slate-700">v2.0 (대용량)</span>
           </div>
         </div>
 
@@ -816,9 +805,6 @@
     </div>
   </div>
 
-
-
-
   <!-- In-Page Toast Notification (Safe Canvas Dialog) -->
   <div id="toast-notification" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 bg-slate-900/90 text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-lg border border-slate-700 transition-opacity duration-300 opacity-0 pointer-events-none flex items-center gap-1.5">
     <span id="toast-icon">✓</span>
@@ -827,9 +813,134 @@
 
   <!-- APPLICATION JAVASCRIPT -->
   <script>
-    // --- Data Storage Keys ---
+    // --- Legacy LocalStorage Keys (For seamless migration) ---
     const STORAGE_KEY_MEALS = 'what_did_you_eat_meals_clean_v2';
     const STORAGE_KEY_SYMPTOMS = 'what_did_you_eat_symptoms_clean_v2';
+
+    // --- IndexedDB Large Storage Configuration (Supports hundreds of MBs to GBs on iOS Safari) ---
+    const IDB_NAME = 'WhatDidYouEatLargeDB';
+    const IDB_VERSION = 1;
+    const STORE_MEALS = 'meals';
+    const STORE_SYMPTOMS = 'symptoms';
+    let idbInstance = null;
+    let isUsingIndexedDB = false;
+
+    function initIndexedDB() {
+      return new Promise((resolve, reject) => {
+        if (!window.indexedDB) {
+          return reject(new Error('IndexedDB not supported'));
+        }
+        const request = indexedDB.open(IDB_NAME, IDB_VERSION);
+        request.onupgradeneeded = (event) => {
+          const db = event.target.result;
+          if (!db.objectStoreNames.contains(STORE_MEALS)) {
+            db.createObjectStore(STORE_MEALS, { keyPath: 'id' });
+          }
+          if (!db.objectStoreNames.contains(STORE_SYMPTOMS)) {
+            db.createObjectStore(STORE_SYMPTOMS, { keyPath: 'date' });
+          }
+        };
+        request.onsuccess = (event) => {
+          idbInstance = event.target.result;
+          isUsingIndexedDB = true;
+          resolve(idbInstance);
+        };
+        request.onerror = (event) => {
+          reject(event.target.error || new Error('IndexedDB open error'));
+        };
+      });
+    }
+
+    function getAllMealsFromDB() {
+      return new Promise((resolve, reject) => {
+        if (!idbInstance) return reject(new Error('DB not initialized'));
+        const tx = idbInstance.transaction(STORE_MEALS, 'readonly');
+        const store = tx.objectStore(STORE_MEALS);
+        const req = store.getAll();
+        req.onsuccess = () => resolve(req.result || []);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    function putMealToDB(meal) {
+      return new Promise((resolve, reject) => {
+        if (!idbInstance) return reject(new Error('DB not initialized'));
+        const tx = idbInstance.transaction(STORE_MEALS, 'readwrite');
+        const store = tx.objectStore(STORE_MEALS);
+        store.put(meal);
+        tx.oncomplete = () => resolve(true);
+        tx.onerror = () => reject(tx.error);
+      });
+    }
+
+    function deleteMealFromDB(id) {
+      return new Promise((resolve, reject) => {
+        if (!idbInstance) return reject(new Error('DB not initialized'));
+        const tx = idbInstance.transaction(STORE_MEALS, 'readwrite');
+        const store = tx.objectStore(STORE_MEALS);
+        store.delete(id);
+        tx.oncomplete = () => resolve(true);
+        tx.onerror = () => reject(tx.error);
+      });
+    }
+
+    function bulkPutMealsToDB(mealsArray) {
+      return new Promise((resolve, reject) => {
+        if (!idbInstance) return reject(new Error('DB not initialized'));
+        const tx = idbInstance.transaction(STORE_MEALS, 'readwrite');
+        const store = tx.objectStore(STORE_MEALS);
+        mealsArray.forEach(m => {
+          if (m && m.id) store.put(m);
+        });
+        tx.oncomplete = () => resolve(true);
+        tx.onerror = () => reject(tx.error);
+      });
+    }
+
+    function getAllSymptomsFromDB() {
+      return new Promise((resolve, reject) => {
+        if (!idbInstance) return reject(new Error('DB not initialized'));
+        const tx = idbInstance.transaction(STORE_SYMPTOMS, 'readonly');
+        const store = tx.objectStore(STORE_SYMPTOMS);
+        const req = store.getAll();
+        req.onsuccess = () => {
+          const map = {};
+          (req.result || []).forEach(item => {
+            if (item && item.date) {
+              const { date, ...rest } = item;
+              map[date] = rest;
+            }
+          });
+          resolve(map);
+        };
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    function putSymptomToDB(dateStr, symptomObj) {
+      return new Promise((resolve, reject) => {
+        if (!idbInstance) return reject(new Error('DB not initialized'));
+        const tx = idbInstance.transaction(STORE_SYMPTOMS, 'readwrite');
+        const store = tx.objectStore(STORE_SYMPTOMS);
+        store.put({ date: dateStr, ...symptomObj });
+        tx.oncomplete = () => resolve(true);
+        tx.onerror = () => reject(tx.error);
+      });
+    }
+
+    function bulkPutSymptomsToDB(symptomsMap) {
+      return new Promise((resolve, reject) => {
+        if (!idbInstance) return reject(new Error('DB not initialized'));
+        const tx = idbInstance.transaction(STORE_SYMPTOMS, 'readwrite');
+        const store = tx.objectStore(STORE_SYMPTOMS);
+        Object.keys(symptomsMap || {}).forEach(dateStr => {
+          const item = symptomsMap[dateStr];
+          if (item) store.put({ date: dateStr, ...item });
+        });
+        tx.oncomplete = () => resolve(true);
+        tx.onerror = () => reject(tx.error);
+      });
+    }
 
     // --- State Variables ---
     let mealsData = [];
@@ -872,8 +983,6 @@
     const initialSeedMeals = [];
     const initialSeedSymptoms = {};
 
-
-    
     // --- EXIF / File Photo DateTime Extraction ---
     function extractPhotoDateTime(file) {
       return new Promise((resolve) => {
@@ -1069,8 +1178,6 @@
       showToast(`AI가 '${aiResult.name}' (★${calc.score})으로 자동 분석했습니다!`, '✨');
     }
 
-
-    
     // Intelligent Korean Food Criteria Analyzer based on dish name
     function analyzeFoodByName(name) {
       if (!name || !name.trim()) return;
@@ -1113,21 +1220,12 @@
       ];
       const isSugar = sugarKeywords.some(k => clean.includes(k));
 
-      // 4. Meal Type (snack vs meal)
-      const snackKeywords = [
-        '간식', '디저트', '커피', '아메리카노', '라떼', '차', '음료', '빵', '과자',
-        '스낵', '초콜릿', '케이크', '도넛', '와플', '아이스크림', '탕후루', '쿠키',
-        '밀크티', '마카롱', '빙수', '스무디', '프라푸치노', '쥬스', '주스'
-      ];
-      const isSnack = snackKeywords.some(k => clean.includes(k));
-
       if (proteinVegCheck) proteinVegCheck.checked = isProteinVeg;
       if (dairyCheck) dairyCheck.checked = isDairy;
       if (sugarCheck) sugarCheck.checked = isSugar;
       if (lateNightCheck && timeInput) {
         lateNightCheck.checked = checkIsLateNightFromTime(timeInput.value);
       }
-      // Do not auto-override meal type; snack is chosen only when user explicitly clicks snack button
 
       updateLiveScore();
       updateModalTimeSlotUI();
@@ -1180,7 +1278,7 @@
     function toggleFavoriteMenu(name) {
       if (!name) return;
       if (favoriteMenus.includes(name)) {
-        favoriteMenus = favoriteMenus.filter(n => n !== name);
+        favoriteMenus = favoriteMenus.filter(m => m !== name);
         showToast(`'${name}' 즐겨찾기에서 해제되었습니다.`);
       } else {
         favoriteMenus.push(name);
@@ -1319,47 +1417,113 @@
       showToast(`'${name}' 메뉴 점수표가 적용되었습니다! ✨`, '✓');
     }
 
-    // --- Safe LocalStorage Functions ---
-    function loadData() {
+    // --- Large Storage Load & Seamless Migration (IndexedDB + Legacy LocalStorage Migration) ---
+    async function loadData() {
       try {
-        const storedMeals = localStorage.getItem(STORAGE_KEY_MEALS);
-        if (storedMeals) {
-          mealsData = JSON.parse(storedMeals);
-        } else {
-          mealsData = [...initialSeedMeals];
-          saveMealsData();
-        }
-        mealsData.sort((a, b) => (a.date || '').localeCompare(b.date || '') || compareMealTime(a, b));
+        await initIndexedDB();
 
-        const storedSymptoms = localStorage.getItem(STORAGE_KEY_SYMPTOMS);
-        if (storedSymptoms) {
-          symptomsData = JSON.parse(storedSymptoms);
-        } else {
-          symptomsData = { ...initialSeedSymptoms };
-          saveSymptomsData();
+        // 1. Check if legacy localStorage data exists and migrate automatically without losing anything!
+        const legacyMealsRaw = localStorage.getItem(STORAGE_KEY_MEALS);
+        const legacySymptomsRaw = localStorage.getItem(STORAGE_KEY_SYMPTOMS);
+
+        if (legacyMealsRaw) {
+          try {
+            const parsedMeals = JSON.parse(legacyMealsRaw);
+            if (Array.isArray(parsedMeals) && parsedMeals.length > 0) {
+              await bulkPutMealsToDB(parsedMeals);
+              const verifyMeals = await getAllMealsFromDB();
+              if (verifyMeals.length >= parsedMeals.length) {
+                // Free up 5MB localStorage quota once safely stored in IndexedDB
+                localStorage.removeItem(STORAGE_KEY_MEALS);
+              }
+            } else {
+              localStorage.removeItem(STORAGE_KEY_MEALS);
+            }
+          } catch (migErr) {
+            console.warn('Legacy meals migration parse warning:', migErr);
+          }
         }
+
+        if (legacySymptomsRaw) {
+          try {
+            const parsedSymptoms = JSON.parse(legacySymptomsRaw);
+            if (parsedSymptoms && typeof parsedSymptoms === 'object' && Object.keys(parsedSymptoms).length > 0) {
+              await bulkPutSymptomsToDB(parsedSymptoms);
+              localStorage.removeItem(STORAGE_KEY_SYMPTOMS);
+            } else {
+              localStorage.removeItem(STORAGE_KEY_SYMPTOMS);
+            }
+          } catch (migSymErr) {
+            console.warn('Legacy symptoms migration parse warning:', migSymErr);
+          }
+        }
+
+        // 2. Load full dataset from IndexedDB
+        mealsData = await getAllMealsFromDB();
+        mealsData.sort((a, b) => (a.date || '').localeCompare(b.date || '') || compareMealTime(a, b));
+        symptomsData = await getAllSymptomsFromDB();
       } catch (e) {
-        console.error('LocalStorage load failed:', e);
-        mealsData = [...initialSeedMeals];
-        symptomsData = { ...initialSeedSymptoms };
+        console.error('IndexedDB load failed, using fallback:', e);
+        isUsingIndexedDB = false;
+        try {
+          const storedMeals = localStorage.getItem(STORAGE_KEY_MEALS);
+          mealsData = storedMeals ? JSON.parse(storedMeals) : [...initialSeedMeals];
+          mealsData.sort((a, b) => (a.date || '').localeCompare(b.date || '') || compareMealTime(a, b));
+          const storedSymptoms = localStorage.getItem(STORAGE_KEY_SYMPTOMS);
+          symptomsData = storedSymptoms ? JSON.parse(storedSymptoms) : { ...initialSeedSymptoms };
+        } catch (fbErr) {
+          mealsData = [];
+          symptomsData = {};
+        }
       }
     }
 
-    function saveMealsData() {
+    async function persistMeal(meal) {
+      if (isUsingIndexedDB && idbInstance) {
+        try {
+          await putMealToDB(meal);
+          return true;
+        } catch (e) {
+          console.error('IndexedDB putMeal error:', e);
+        }
+      }
+      // Fallback to localStorage only if IndexedDB is unavailable
       try {
         localStorage.setItem(STORAGE_KEY_MEALS, JSON.stringify(mealsData));
+        return true;
       } catch (e) {
-        console.error('LocalStorage save meals failed:', e);
-        showToast('저장 공간 한도로 인해 저장이 제한될 수 있습니다.', '⚠️');
+        console.error('Fallback localStorage save meals failed:', e);
+        showToast('기기 자체 저장 공간이 부족합니다. 불필요한 파일을 정리해 주세요.', '⚠️');
+        return false;
       }
     }
 
-    function saveSymptomsData() {
+    async function removeMealPersisted(id) {
+      if (isUsingIndexedDB && idbInstance) {
+        try {
+          await deleteMealFromDB(id);
+          return true;
+        } catch (e) {
+          console.error('IndexedDB deleteMeal error:', e);
+        }
+      }
+      try {
+        localStorage.setItem(STORAGE_KEY_MEALS, JSON.stringify(mealsData));
+      } catch (e) {}
+    }
+
+    async function persistSymptom(dateStr, symptomObj) {
+      if (isUsingIndexedDB && idbInstance) {
+        try {
+          await putSymptomToDB(dateStr, symptomObj);
+          return true;
+        } catch (e) {
+          console.error('IndexedDB putSymptom error:', e);
+        }
+      }
       try {
         localStorage.setItem(STORAGE_KEY_SYMPTOMS, JSON.stringify(symptomsData));
-      } catch (e) {
-        console.error('LocalStorage save symptoms failed:', e);
-      }
+      } catch (e) {}
     }
 
     // --- Toast Notification ---
@@ -1378,7 +1542,6 @@
       }, 2300);
     }
 
-    
     // Helper: Determine if meal time was late night (21:00 ~ 04:59)
     function checkIsLateNightFromTime(timeStr) {
       if (!timeStr) return false;
@@ -1422,7 +1585,7 @@
       if (totalMin >= 5 * 60 && totalMin < 11 * 60) {
         return { label: '아침', icon: '🌅', badgeBg: 'bg-orange-50', text: 'text-orange-700', border: 'border-orange-200' };
       }
-      // 11:00 ~ 16:59 -> 점심 ☀️ (간식을 선택하지 않은 일반 식사는 17시 이전까지 점심으로 처리)
+      // 11:00 ~ 16:59 -> 점심 ☀️
       else if (totalMin >= 11 * 60 && totalMin < 17 * 60) {
         return { label: '점심', icon: '☀️', badgeBg: 'bg-amber-50', text: 'text-amber-800', border: 'border-amber-200' };
       }
@@ -1445,7 +1608,6 @@
       badge.className = `text-[10px] font-bold ${slot.text} ${slot.badgeBg} border ${slot.border} px-1.5 py-0.5 rounded-full flex items-center gap-0.5`;
     }
 
-
     // Helper: Compare meal time for chronological sorting (earliest first: breakfast -> lunch -> dinner)
     function compareMealTime(a, b) {
       const normalizeTime = (t) => {
@@ -1465,8 +1627,14 @@
     function openSettingsModal() {
       const modal = document.getElementById('modal-settings');
       const countElem = document.getElementById('settings-meal-count');
+      const modeElem = document.getElementById('settings-storage-mode');
       if (countElem) {
         countElem.textContent = `${mealsData.length}끼`;
+      }
+      if (modeElem) {
+        modeElem.textContent = isUsingIndexedDB
+          ? '내 폰 대용량 로컬 DB (IndexedDB · 용량 확장)'
+          : '내 폰 로컬 저장 (기본 저장소)';
       }
       modal?.classList.remove('hidden');
     }
@@ -1480,7 +1648,7 @@
       try {
         const backupObj = {
           appName: 'what_did_you_eat',
-          version: 1,
+          version: 2,
           exportDate: new Date().toISOString(),
           meals: mealsData || [],
           symptoms: symptomsData || {},
@@ -1515,7 +1683,7 @@
     function importRestoreData(file) {
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = function(e) {
+      reader.onload = async function(e) {
         try {
           const data = JSON.parse(e.target.result);
           if (!data || (!data.meals && !Array.isArray(data))) {
@@ -1537,20 +1705,30 @@
           const existingMap = new Map();
           mealsData.forEach(m => existingMap.set(m.id, m));
           importedMeals.forEach(m => existingMap.set(m.id, m));
-          mealsData = Array.from(existingMap.values()).sort(compareMealTime);
+          mealsData = Array.from(existingMap.values()).sort((a, b) => (a.date || '').localeCompare(b.date || '') || compareMealTime(a, b));
 
           symptomsData = { ...symptomsData, ...importedSymptoms };
           if (importedFavorites.length > 0) favoriteMenus = [...new Set([...favoriteMenus, ...importedFavorites])];
           if (importedRecents.length > 0) recentMenus = [...new Set([...importedRecents, ...recentMenus])].slice(0, 5);
 
-          saveMealsData();
-          saveSymptomsData();
+          // Persist merged data to IndexedDB
+          if (isUsingIndexedDB && idbInstance) {
+            await bulkPutMealsToDB(mealsData);
+            await bulkPutSymptomsToDB(symptomsData);
+          } else {
+            localStorage.setItem(STORAGE_KEY_MEALS, JSON.stringify(mealsData));
+            localStorage.setItem(STORAGE_KEY_SYMPTOMS, JSON.stringify(symptomsData));
+          }
+
           try {
             localStorage.setItem(STORAGE_KEY_FAVORITES, JSON.stringify(favoriteMenus));
             localStorage.setItem(STORAGE_KEY_RECENTS, JSON.stringify(recentMenus));
           } catch (err) {
             console.error('Save preferences failed:', err);
           }
+
+          const countElem = document.getElementById('settings-meal-count');
+          if (countElem) countElem.textContent = `${mealsData.length}끼`;
 
           renderMenuChips();
           renderCalendar();
@@ -1570,7 +1748,6 @@
 
     // --- Anti-inflammatory Score Calculator ---
     function calculateScore(options) {
-      // 1. Protein & Vegetable Base: 5.0 points if true, else 3.5 points
       let score = options.highProteinVeg ? 5.0 : 3.5;
       let reasons = [];
 
@@ -1580,25 +1757,21 @@
         reasons.push('기본 점수(3.5)');
       }
 
-      // 2. High Dairy deduction (-2.0)
       if (options.hasDairy) {
         score -= 2.0;
         reasons.push('유제품(-2.0)');
       }
 
-      // 3. Processed Sugar deduction (-2.0)
       if (options.hasSugar) {
         score -= 2.0;
         reasons.push('가공당(-2.0)');
       }
 
-      // 4. Late night snack deduction (-1.5)
       if (options.isLateNight) {
         score -= 1.5;
         reasons.push('21시이후 야식(-1.5)');
       }
 
-      // Clamp between 1.0 and 5.0
       score = Math.max(1.0, Math.min(5.0, score));
       return {
         score: Number(score.toFixed(1)),
@@ -1634,9 +1807,11 @@
       if (calendarViewMode === 'month') {
         // --- MONTH VIEW ---
         titleElem.textContent = `${currentYear}년 ${currentMonth + 1}월`;
+        titleElem.classList.remove('cursor-pointer');
         if (viewModeBadge) {
+          viewModeBadge.classList.remove('hidden');
           viewModeBadge.innerHTML = '<span>📅</span> <span>월간</span>';
-          viewModeBadge.className = 'text-xs font-bold px-2 py-0.5 rounded-lg bg-slate-100 text-slate-700 border border-slate-200 flex items-center gap-0.5 active:scale-95 transition-transform';
+          viewModeBadge.className = 'text-xs font-bold px-2 py-0.5 rounded-lg bg-slate-100 text-slate-700 border border-slate-200 flex items-center gap-0.5 active:scale-95 transition-transform whitespace-nowrap';
         }
         if (legendElem) legendElem.classList.remove('hidden');
         if (swipeHint) swipeHint.classList.add('hidden');
@@ -1645,14 +1820,12 @@
         const firstDay = new Date(currentYear, currentMonth, 1).getDay();
         const totalDays = new Date(currentYear, currentMonth + 1, 0).getDate();
 
-        // Empty lead days
         for (let i = 0; i < firstDay; i++) {
           const emptyCell = document.createElement('div');
           emptyCell.className = 'h-16 rounded-xl bg-slate-50/50 opacity-40';
           gridElem.appendChild(emptyCell);
         }
 
-        // Date cells
         for (let day = 1; day <= totalDays; day++) {
           const dateStr = `${currentYear}-${String(currentMonth + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
           const dayMeals = mealsData.filter(m => m.date === dateStr).sort(compareMealTime);
@@ -1679,14 +1852,12 @@
           cell.className = `h-16 p-1 rounded-xl flex flex-col justify-between cursor-pointer transition-all ${bgClass} ${borderClass}`;
           cell.dataset.date = dateStr;
 
-          // Day Number + Symptom Badge
           let symptomIndicator = '';
           if (daySymptom && daySymptom.severity > 0) {
             const sevColor = daySymptom.severity >= 3 ? 'text-rose-600 bg-rose-100' : 'text-amber-600 bg-amber-100';
             symptomIndicator = `<span class="text-[9px] font-bold px-1 rounded ${sevColor}" title="피부 트러블 ${daySymptom.severity}단계">🚨${daySymptom.severity}</span>`;
           }
 
-          // Meal Indicator / Score Badge
           let mealIndicator = '';
           if (avgScore !== null) {
             const cfg = getScoreColorConfig(avgScore);
@@ -1711,7 +1882,6 @@
             </div>
           `;
 
-          // Tapping a date in Month View enters Week View and opens meal list immediately below!
           cell.addEventListener('click', () => {
             selectedDateStr = dateStr;
             calendarViewMode = 'week';
@@ -1728,9 +1898,11 @@
         const endD = weekDays[6];
 
         titleElem.textContent = `${startD.month + 1}월 ${startD.day}일 ~ ${endD.month + 1}월 ${endD.day}일`;
+        titleElem.classList.add('cursor-pointer');
+        titleElem.title = '터치하면 월간 캘린더로 돌아갑니다';
+
         if (viewModeBadge) {
-          viewModeBadge.innerHTML = '<span>‹</span> <span>월간 보기</span>';
-          viewModeBadge.className = 'text-xs font-bold px-2 py-0.5 rounded-lg bg-pink-100 hover:bg-pink-200 text-pink-700 border border-pink-200 flex items-center gap-0.5 active:scale-95 transition-transform cursor-pointer';
+          viewModeBadge.classList.add('hidden');
         }
         if (legendElem) legendElem.classList.add('hidden');
         if (swipeHint) swipeHint.classList.remove('hidden');
@@ -1797,7 +1969,7 @@
       }
     }
 
-    // --- Render Selected Date Details (Meals only, symptom box removed) ---
+    // --- Render Selected Date Details ---
     function renderSelectedDateDetail() {
       const dateDisplay = document.getElementById('detail-date-display');
       const scoreBadge = document.getElementById('detail-score-badge');
@@ -1811,20 +1983,18 @@
 
       const dayMeals = mealsData.filter(m => m.date === selectedDateStr).sort(compareMealTime);
 
-      // Score Header
       if (dayMeals.length > 0) {
         const avg = Number((dayMeals.reduce((acc, cur) => acc + cur.score, 0) / dayMeals.length).toFixed(1));
         const cfg = getScoreColorConfig(avg);
         scoreBadge.textContent = `★ ${avg} ${cfg.label}`;
-        scoreBadge.className = `px-2 py-0.5 rounded-full text-xs font-bold ${cfg.badgeBg} ${cfg.text}`;
+        scoreBadge.className = `px-2 py-0.5 rounded-full text-xs font-bold ${cfg.badgeBg} ${cfg.text} whitespace-nowrap`;
         summaryText.textContent = `총 ${dayMeals.length}끼 식사 기록됨`;
       } else {
         scoreBadge.textContent = '기록 없음';
-        scoreBadge.className = 'px-2 py-0.5 rounded-full text-xs font-bold bg-slate-100 text-slate-500';
+        scoreBadge.className = 'px-2 py-0.5 rounded-full text-xs font-bold bg-slate-100 text-slate-500 whitespace-nowrap';
         summaryText.textContent = '이 날 기록된 식단이 없습니다.';
       }
 
-      // Meals List with iOS-style Swipe-to-Delete
       if (dayMeals.length === 0) {
         mealsList.innerHTML = `
           <div class="text-center py-6 text-slate-400">
@@ -1866,12 +2036,10 @@
           if (meal.isLateNight) tagsHtml += `<span class="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-purple-100 text-purple-700">야식</span> `;
 
           swipeItem.innerHTML = `
-            <!-- Underneath Action: Red Delete Button revealed ONLY when swiped left (z-0 behind white card) -->
             <button type="button" class="btn-swipe-delete absolute inset-y-0 right-0 w-20 bg-rose-500 hover:bg-rose-600 active:bg-rose-700 text-white font-bold flex flex-col items-center justify-center text-xs active:scale-95 transition-all z-0 cursor-pointer" data-id="${meal.id}" title="식단 삭제">
               <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
               <span class="text-[11px] font-bold">삭제</span>
             </button>
-            <!-- Foreground White Content Card (z-10 on top, completely covers delete button until swiped) -->
             <div class="swipe-content relative z-10 p-3 rounded-2xl border border-slate-200/80 bg-white flex items-center gap-3 transition-transform duration-200 select-none cursor-pointer">
               ${photoHtml}
               <div class="flex-1 min-w-0">
@@ -1896,7 +2064,6 @@
             </div>
           `;
 
-          // Attach Swipe Listeners
           const contentCard = swipeItem.querySelector('.swipe-content');
           const deleteBtn = swipeItem.querySelector('.btn-swipe-delete');
 
@@ -1907,7 +2074,6 @@
           let isOpen = false;
           let openTime = 0;
 
-          // Touch events
           contentCard.addEventListener('touchstart', (e) => {
             startX = e.touches[0].clientX;
             isSwiping = true;
@@ -1921,11 +2087,9 @@
             if (Math.abs(diffX) > 6) hasMoved = true;
 
             if (isOpen) {
-              // Dragging right back to closed
               const tx = Math.max(-80, Math.min(0, -80 + diffX));
               contentCard.style.transform = `translateX(${tx}px)`;
             } else if (diffX < 0) {
-              // Dragging left up to -80px
               const tx = Math.max(-80, diffX);
               contentCard.style.transform = `translateX(${tx}px)`;
             }
@@ -1937,7 +2101,6 @@
             contentCard.style.transition = 'transform 0.2s ease-out';
 
             if (isOpen) {
-              // If already open, dragging right closes it
               if (diffX > 25) {
                 contentCard.style.transform = 'translateX(0px)';
                 currentTranslate = 0;
@@ -1947,7 +2110,6 @@
                 currentTranslate = -80;
               }
             } else {
-              // If closed, dragging left past -35px reveals delete button
               if (diffX < -35) {
                 contentCard.style.transform = 'translateX(-80px)';
                 currentTranslate = -80;
@@ -1966,7 +2128,6 @@
             endSwipe(diffX);
           });
 
-          // Mouse fallback for desktop testing
           contentCard.addEventListener('mousedown', (e) => {
             startX = e.clientX;
             isSwiping = true;
@@ -1998,9 +2159,6 @@
             document.addEventListener('mouseup', onMouseUp);
           });
 
-          // Tap on contentCard:
-          // If open -> tap closes it without deleting or opening modal!
-          // If closed and didn't move -> opens edit modal!
           contentCard.addEventListener('click', (e) => {
             if (hasMoved) return;
             if (isOpen) {
@@ -2014,14 +2172,11 @@
             }
           });
 
-          // Delete button action:
-          // ONLY fires when the user deliberately clicks the revealed delete button!
-          // Guard against swipe-release accidental triggers.
           deleteBtn.addEventListener('click', (e) => {
             e.stopPropagation();
             e.preventDefault();
             if (!isOpen) return;
-            if (Date.now() - openTime < 250) return; // Prevent swipe-release trigger
+            if (Date.now() - openTime < 250) return;
             deleteMeal(meal.id);
           });
 
@@ -2031,9 +2186,6 @@
       renderMinimalRecChips();
     }
 
-    
-    // --- 1-Week Grading & Next Week Meal Recommendation Engine ---
-    
     // --- 100-Dish Multi-Cuisine Health Meal Database (20 per cuisine) ---
     const MEAL_DATABASE_100 = {
       '한식': [
@@ -2148,39 +2300,28 @@
       ]
     };
 
-
-    
     // --- 100 Genuinely Delicious & Craveable Snacks Database ---
     const SNACK_DATABASE_100 = [
-      // 1. 카페 & 요거트 디저트 (20)
       '요거트 아이스크림 & 벌집꿀', '딸기 그릭요거트볼 & 그래놀라', '크림치즈 곶감말이', '단호박 에그슬럿',
       '피넛버터 바나나 토스트', '에어프라이어 바나나 브륄레', '애플 시나몬 구이 & 그릭요거트', '아사이볼 & 베리 토핑',
       '블루베리 베이글 & 크림치즈', '무화과 리코타치즈 토스트', '망고 코코넛 사고', '피스타치오 그릭요거트',
       '복숭아 그릭요거트볼', '체리 초코 요거트볼', '단호박 치즈 퐁듀', '오트밀 초코 바나나빵',
       '다크초코 퐁듀 딸기', '초코 프로틴 브라우니', '사과 슬라이스 & 피넛버터', '치아씨드 요거트 파르페',
-
-      // 2. 편의점 & 올리브영 인기 스낵 (20)
       '허니버터 아몬드', '촉촉한 고구마 말랭이', '달콤촉촉 맛밤', '단백질 츄러스 스낵',
       '올리브영 베이글칩 (갈릭버터)', '올리브영 베이글칩 (허니버터)', '치즈 닭가슴살 핫바', '청양마늘 닭가슴살 소시지',
       '스트링치즈 & 비프 육포', '바삭한 먹태스낵 & 청양마요', '프로틴 초코 웨이퍼', '초코 단백질 쉐이크 (더단백)',
       '단백질 치즈 카스테라', '구운 감자칩 (오븐구이)', '바삭한 단호박칩', '자색고구마칩',
       '바삭한 황태껍질 튀각', '단백질 팝콘 (어니언맛)', '검은콩 볶음 & 아몬드', '구운 캐슈넛 & 크랜베리',
-
-      // 3. 에어프라이어 & 짭짤 고소 간식 (20)
       '에어프라이어 콘치즈', '버터구이 오징어', '바삭한 먹태구이 & 간장마요', '구운 가래떡 & 꿀',
       '양송이 치즈구이', '에어프라이어 라이스페이퍼 만두', '닭안심 팝콘 치킨', '바삭한 찹쌀 김부각',
       '에어프라이어 통마늘 버터구이', '단호박 치즈구이', '에어프라이어 두부 탕수', '구운 훈제 메추리알 (간장맛)',
       '오븐구이 치즈 나초 & 살사', '구운 쥐포 & 마요네즈', '소시지 떡꼬치 (에어프라이어)', '닭가슴살 칩 & 스위트칠리',
       '구운 은행알 꼬치', '에어프라이어 감자 웨지구이', '구운 어묵바 & 케첩', '토마토 카프레제 꼬치',
-
-      // 4. 시원 달콤 과일 & 아이스 디저트 (20)
       '아이스 홍시 샤베트', '얼린 샤인머스캣', '아이스 냉동 망고바', '얼린 청포도 알',
       '달콤한 꿀사과 한 접시', '생딸기 찹쌀떡', '샤인머스캣 과일꼬치', '수박 큐브 & 레몬즙',
       '골드키위 2알', '생 무화과 & 꿀 한 스푼', '제주 감귤 2~3개', '달콤한 복숭아 슬라이스',
       '자몽 슬라이스 & 꿀', '달콤한 멜론 볼', '생체리 한 컵', '파인애플 꼬치',
       '달콤한 단감 슬라이스', '블랙 사파이어 포도', '동결건조 통딸기 초코', '아이스 블루베리 & 연유 살짝',
-
-      // 5. 전통 디저트 & 홈베이킹 달콤 간식 (20)
       '호두과자 4알', '꿀 찹쌀 약과 1개', '쫀득한 인절미 떡 3~4알', '개성주악 1개',
       '바삭한 군밤 한 봉지', '달콤한 감말랭이', '쫀득한 곶감 1개', '바삭한 꿀 대추칩',
       '바나나 팬케이크 (노밀가루)', '오트밀 그래놀라 바', '다크초콜릿 (카카오 72%)', '통밀 비스킷 & 무화과잼',
@@ -2211,7 +2352,7 @@
       picked.forEach(item => {
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = 'px-2.5 py-1 rounded-xl bg-slate-50 hover:bg-pink-50 text-slate-700 hover:text-pink-700 border border-slate-200 hover:border-pink-200 text-xs font-medium flex items-center gap-1 active:scale-95 transition-all cursor-pointer';
+        btn.className = 'px-2.5 py-1 rounded-xl bg-slate-50 hover:bg-pink-50 text-slate-700 hover:text-pink-700 border border-slate-200 hover:border-pink-200 text-xs font-medium flex items-center gap-1 active:scale-95 transition-all cursor-pointer whitespace-nowrap';
         btn.innerHTML = `<span>${item.type === 'snack' ? '☕' : '🥗'}</span><span>${item.name}</span>`;
         btn.addEventListener('click', () => {
           openMealModal();
@@ -2225,7 +2366,7 @@
       });
     }
 
-        let currentRecCategory = 'cleanMaintenance';
+    let currentRecCategory = 'cleanMaintenance';
 
     function renderWeeklyPlanAndRecommendations() {
       const periodElem = document.getElementById('weekly-eval-period');
@@ -2235,11 +2376,10 @@
       const dairySugarElem = document.getElementById('weekly-stat-dairy-sugar');
       const lateElem = document.getElementById('weekly-stat-late');
       const feedbackElem = document.getElementById('weekly-eval-feedback');
-      // themeBadge removed
 
       if (!periodElem || !badgeElem) return;
 
-      const now = new Date('2026-10-28T00:00:00');
+      const now = new Date();
       const startDate = new Date(now);
       startDate.setDate(startDate.getDate() - 6);
 
@@ -2276,18 +2416,15 @@
       let grade = 'A+';
       let gradeLabel = '최적';
       let gradeClass = 'bg-emerald-100 text-emerald-800 border-emerald-200';
-      let themeTitle = '맛있는 고단백 한식 & 피부 장벽 플랜';
       let feedbackText = '';
 
       if (totalCount === 0) {
         grade = 'A+';
         gradeLabel = '시작';
         currentRecCategory = 'cleanMaintenance';
-        themeTitle = '현실 맛도리 집밥 & 클린 단백질 플랜';
         feedbackText = '아직 기록된 식단이 적지만, 일상에서 맛있게 챙겨 드실 수 있는 5.0점 만점 든든한 한식 메뉴들을 준비했습니다. 식단을 기록하시면 주간 성적표가 실시간 채점됩니다!';
       } else if (dairyCount >= 3 || (dairyCount > sugarCount && dairyCount >= lateCount && dairyCount > 0)) {
         currentRecCategory = 'dairyDetox';
-        themeTitle = '유제품 대신 고기·생선 듬뿍! 든든 한식 플랜';
         if (avgScore >= 4.2) {
           grade = 'A'; gradeLabel = '우수'; gradeClass = 'bg-emerald-100 text-emerald-800 border-emerald-200';
         } else if (avgScore >= 3.5) {
@@ -2298,7 +2435,6 @@
         feedbackText = `지난 7일간 라떼나 치즈 등 유제품 섭취(${dairyCount}회)가 잦아 피지가 올라오기 쉬운 상태예요. 다음 주에는 유제품 없이도 입맛을 돋우는 담백한 수육 쌈밥, 겉바속촉 고등어구이, 연어 사케동 같은 든든한 고단백 해산물·고기 밥상으로 피부를 진정시켜 보세요!`;
       } else if (sugarCount >= 3 || (sugarCount >= dairyCount && sugarCount >= lateCount && sugarCount > 0)) {
         currentRecCategory = 'sugarDetox';
-        themeTitle = '달달한 당류 싹 잊게 해줄 감칠맛 한식 플랜';
         if (avgScore >= 4.2) {
           grade = 'A'; gradeLabel = '우수'; gradeClass = 'bg-emerald-100 text-emerald-800 border-emerald-200';
         } else if (avgScore >= 3.5) {
@@ -2309,14 +2445,12 @@
         feedbackText = `지난주 정제당과 디저트 섭취(${sugarCount}회)로 피부 염증 사이클이 자극받았을 수 있어요. 달달한 유혹을 싹 잊게 해줄 아삭한 우삼겹 숙주볶음, 닭한마리, 참치 아보카도밥처럼 당분 없이도 감칠맛 폭발하는 현실 밥도둑 식단을 추천합니다!`;
       } else if (lateCount >= 2) {
         currentRecCategory = 'lateNightCare';
-        themeTitle = '밤늦게 먹어도 속 편안한 맑고 따뜻한 밥상';
         grade = avgScore >= 4.0 ? 'B+' : 'C';
         gradeLabel = '야식 주의 🌙';
         gradeClass = 'bg-amber-100 text-amber-800 border-amber-200';
         feedbackText = `21시 이후 야식(${lateCount}회)으로 수면 중 소화기와 피부 장벽 재생에 부담이 갔을 거예요. 다음 주는 깊고 시원한 소고기 미역국, 맑은 뭇국과 두부 부침처럼 늦은 시간에도 속 편안하고 소화 잘되는 따뜻한 밥상을 즐겨보세요!`;
       } else {
         currentRecCategory = 'cleanMaintenance';
-        themeTitle = '맛도 챙기고 피부도 챙기는 황금 밸런스 플랜';
         if (avgScore >= 4.5) {
           grade = 'A+'; gradeLabel = '최적 🌿'; gradeClass = 'bg-emerald-100 text-emerald-800 border-emerald-200';
           feedbackText = `지난 1주일간 평균 ${avgScore}점으로 식단 관리를 정말 멋지게 실천하셨네요! 다음 주에도 소고기 샤브샤브, 생연어 사케동, 훈제오리 부추볶음처럼 맛도 훌륭하고 피부도 맑아지는 알찬 밥상으로 기분 좋게 유지해 보세요!`;
@@ -2329,7 +2463,6 @@
       badgeElem.className = `px-2.5 py-1 rounded-full text-xs font-black border shadow-sm ${gradeClass}`;
       badgeElem.textContent = `${grade} ${gradeLabel} (${avgScore}점)`;
       if (feedbackElem) feedbackElem.textContent = feedbackText;
-      // themeBadge text removed
 
       renderRecommendedMealsList();
     }
@@ -2342,7 +2475,6 @@
 
       const cuisines = ['한식', '중식', '일식', '양식', '아시안'];
 
-      // Pick 4 random dishes from different cuisines
       const shuffledCuisines = [...cuisines].sort(() => 0.5 - Math.random()).slice(0, 4);
       let selectedMeals = [];
       shuffledCuisines.forEach(c => {
@@ -2353,12 +2485,10 @@
         }
       });
 
-      // Pick 2 random snacks from SNACK_DATABASE_100
       const shuffledSnacks = [...SNACK_DATABASE_100].sort(() => 0.5 - Math.random()).slice(0, 2);
 
       listContainer.innerHTML = '';
 
-      // Helper to create clean card (Name + Favorite button only)
       const createItemCard = (name) => {
         const isFav = favoriteMenus.includes(name);
         const card = document.createElement('div');
@@ -2394,12 +2524,10 @@
         return card;
       };
 
-      // 1. Render 4 Meal Items
       selectedMeals.forEach(name => {
         listContainer.appendChild(createItemCard(name));
       });
 
-      // 2. Render Snacks Sub-header
       const snackHeader = document.createElement('div');
       snackHeader.className = 'pt-2 pb-0.5 flex items-center gap-1.5 text-xs font-bold text-slate-700';
       snackHeader.innerHTML = `
@@ -2408,21 +2536,19 @@
       `;
       listContainer.appendChild(snackHeader);
 
-      // 3. Render 2 Snack Items
       shuffledSnacks.forEach(name => {
         listContainer.appendChild(createItemCard(name));
       });
     }
 
-    // --- Chart.js Correlation View (Feature 1) ---
+    // --- Chart.js Correlation View ---
     function renderCorrelationAnalysis() {
       renderWeeklyPlanAndRecommendations();
-      // Gather last 14 days dates
       const labels = [];
       const dietScores = [];
       const symptomScores = [];
 
-      const today = new Date('2026-10-28T00:00:00');
+      const today = new Date();
       let totalDiet = 0;
       let countDiet = 0;
       let totalSymptom = 0;
@@ -2451,7 +2577,7 @@
             if (m.isLateNight) lateCount++;
           });
         } else {
-          dietScores.push(null); // break line
+          dietScores.push(null);
         }
 
         const symp = symptomsData[dStr];
@@ -2464,7 +2590,6 @@
         }
       }
 
-      // Stats
       const statAvgDiet = document.getElementById('stat-avg-diet');
       const statAvgSymptom = document.getElementById('stat-avg-symptom');
       const statMainCulprit = document.getElementById('stat-main-culprit');
@@ -2483,7 +2608,6 @@
       }
       if (statMainCulprit) statMainCulprit.textContent = maxCulprit;
 
-      // Scientific Insight Generation
       if (insightAnalysisText) {
         if (countDiet === 0 && countSymptom === 0) {
           insightAnalysisText.innerHTML = `
@@ -2499,7 +2623,7 @@
         } else if (countDiet > 0) {
           insightAnalysisText.innerHTML = `
             <strong>🧬 식단 & 컨디션 리포트:</strong><br>
-            기록된 식단 평균 점수는 <strong>${(totalDiet / countDiet).toFixed(1)}점</strong>입니다. 상단 <strong>[🚨 피부 기록]</strong> 버튼으로 피부 상태를 함께 남겨주시면 컨디션 통계가 계산됩니다.
+            기록된 식단 평균 점수는 <strong>${(totalDiet / countDiet).toFixed(1)}점</strong>입니다. 아래 <strong>[+ 오늘 피부 기록]</strong> 버튼으로 피부 상태를 함께 남겨주시면 컨디션 통계가 계산됩니다.
           `;
         } else {
           insightAnalysisText.innerHTML = `
@@ -2509,7 +2633,6 @@
         }
       }
 
-      // Render Chart.js
       const canvas = document.getElementById('correlation-chart');
       if (!canvas) return;
 
@@ -2553,14 +2676,14 @@
         },
         options: {
           responsive: true,
-          maintainAspectRatio: false, // Core Canvas requirement
+          maintainAspectRatio: false,
           interaction: {
             mode: 'index',
             intersect: false,
           },
           plugins: {
             legend: {
-              display: false // We use our custom legend
+              display: false
             },
             tooltip: {
               padding: 10,
@@ -2604,7 +2727,6 @@
         }
       });
 
-      // Render Symptoms History List
       renderSymptomsHistory();
     }
 
@@ -2630,7 +2752,7 @@
               <span class="px-1.5 py-0.2 rounded text-[10px] font-bold ${item.severity >= 3 ? 'bg-rose-100 text-rose-700' : 'bg-slate-200 text-slate-700'}">심각도 ${item.severity}/5</span>
             </div>
             <div class="text-[11px] text-slate-500 mt-0.5 truncate">
-              ${item.tags.join(', ') || '특이 증상 없음'} ${item.notes ? `· ${item.notes}` : ''}
+              ${(item.tags || []).join(', ') || '특이 증상 없음'} ${item.notes ? `· ${item.notes}` : ''}
             </div>
           </div>
           <button class="btn-quick-edit-symp text-slate-400 hover:text-slate-700 px-2 py-1 text-xs" data-date="${dStr}">
@@ -2644,8 +2766,7 @@
       });
     }
 
-    // --- Meal Modal & Photo Upload Compression (Feature 2) ---
-    
+    // --- Meal Modal & Photo Upload Compression ---
     function toggleMealModal(meal = null) {
       const modal = document.getElementById('modal-meal');
       if (modal && !modal.classList.contains('hidden')) {
@@ -2680,7 +2801,6 @@
         dateInput.value = meal.date;
         timeInput.value = meal.time;
         setMealTypeUI(meal.type);
-        // homecooked toggle removed
         proteinVegCheck.checked = meal.highProteinVeg;
         dairyCheck.checked = meal.hasDairy;
         sugarCheck.checked = meal.hasSugar;
@@ -2695,11 +2815,9 @@
         const timeStr = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
         timeInput.value = timeStr;
         setMealTypeUI('meal');
-        // homecooked toggle removed
         proteinVegCheck.checked = true;
         dairyCheck.checked = false;
         sugarCheck.checked = false;
-        // Auto check late night if current time >= 21:00 or < 05:00
         lateNightCheck.checked = checkIsLateNightFromTime(timeInput.value);
         setPhotoPreview('');
         document.getElementById('ai-analyzing-banner')?.classList.add('hidden');
@@ -2761,11 +2879,10 @@
       }
     }
 
-    // Client-side Canvas Image Downscaling (Keeps LocalStorage below quota)
+    // Client-side Canvas Image Downscaling
     async function handlePhotoUpload(file) {
       if (!file) return;
 
-      // Extract photo creation timestamp (EXIF or file.lastModified)
       try {
         const dt = await extractPhotoDateTime(file);
         if (dt && dt.date && dt.time) {
@@ -2790,7 +2907,7 @@
       reader.onload = function(e) {
         const img = new Image();
         img.onload = function() {
-          const maxDim = 480; // Compact 480px thumbnail
+          const maxDim = 540;
           let w = img.width;
           let h = img.height;
           if (w > h && w > maxDim) {
@@ -2807,11 +2924,8 @@
           const ctx = canvas.getContext('2d');
           ctx.drawImage(img, 0, 0, w, h);
 
-          // Compress to JPEG 0.70 quality (~20KB)
-          const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.70);
+          const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.72);
           setPhotoPreview(compressedDataUrl);
-
-          // Automatically trigger AI Image Analysis & Auto-Scoring!
           runAIFoodAnalysis(canvas, compressedDataUrl);
         };
         img.src = e.target.result;
@@ -2820,14 +2934,12 @@
     }
 
     function updateLiveScore() {
-      
       const highProteinVeg = document.getElementById('chk-protein-veg').checked;
       const hasDairy = document.getElementById('chk-dairy').checked;
       const hasSugar = document.getElementById('chk-sugar').checked;
       const isLateNight = document.getElementById('chk-latenight').checked;
 
       const calc = calculateScore({
-        
         highProteinVeg,
         hasDairy,
         hasSugar,
@@ -2840,7 +2952,7 @@
       if (reasonsElem) reasonsElem.textContent = calc.reasonsText;
     }
 
-    function saveMealFromModal() {
+    async function saveMealFromModal() {
       const nameInput = document.getElementById('input-meal-name');
       const dateInput = document.getElementById('input-meal-date');
       const timeInput = document.getElementById('input-meal-time');
@@ -2848,7 +2960,6 @@
       const mealDate = dateInput.value || selectedDateStr;
       const mealTime = timeInput.value || '12:00';
 
-      
       const highProteinVeg = document.getElementById('chk-protein-veg').checked;
       const hasDairy = document.getElementById('chk-dairy').checked;
       const hasSugar = document.getElementById('chk-sugar').checked;
@@ -2856,42 +2967,40 @@
       const mealType = getSelectedMealType();
 
       const calc = calculateScore({
-        
         highProteinVeg,
         hasDairy,
         hasSugar,
         isLateNight
       });
 
+      let targetMealObj = null;
+
       if (editingMealId) {
-        // Edit existing
         const idx = mealsData.findIndex(m => m.id === editingMealId);
         if (idx !== -1) {
-          mealsData[idx] = {
+          targetMealObj = {
             ...mealsData[idx],
             name: mealName,
             date: mealDate,
             time: mealTime,
             type: mealType,
-            
             highProteinVeg,
             hasDairy,
             hasSugar,
             isLateNight,
             score: calc.score,
-            photo: currentPhotoBase64 || mealsData[idx].photo || ''
+            photo: currentPhotoBase64 !== null ? currentPhotoBase64 : (mealsData[idx].photo || '')
           };
+          mealsData[idx] = targetMealObj;
         }
         showToast('식단 기록이 수정되었습니다.');
       } else {
-        // Add new
-        const newMeal = {
+        targetMealObj = {
           id: 'meal_' + Date.now(),
           name: mealName,
           date: mealDate,
           time: mealTime,
           type: mealType,
-          
           highProteinVeg,
           hasDairy,
           hasSugar,
@@ -2900,18 +3009,19 @@
           score: calc.score,
           photo: currentPhotoBase64 || ''
         };
-        mealsData.push(newMeal);
+        mealsData.push(targetMealObj);
         showToast('새 식단이 성공적으로 등록되었습니다! 🌿');
       }
 
-      // Keep mealsData sorted chronologically by date and time
       mealsData.sort((a, b) => (a.date || '').localeCompare(b.date || '') || compareMealTime(a, b));
-      saveMealsData();
+      if (targetMealObj) {
+        await persistMeal(targetMealObj);
+      }
       saveRecentMenu(mealName);
       closeMealModal();
       selectedDateStr = mealDate;
       renderCalendar();
-      renderSelectedDateDetail();
+      if (calendarViewMode === 'week') renderSelectedDateDetail();
       renderWeeklyPlanAndRecommendations();
 
       if (!document.getElementById('view-analysis').classList.contains('hidden')) {
@@ -2919,12 +3029,12 @@
       }
     }
 
-    function deleteMeal(id) {
+    async function deleteMeal(id) {
       mealsData = mealsData.filter(m => m.id !== id);
-      saveMealsData();
+      await removeMealPersisted(id);
       closeMealModal();
       renderCalendar();
-      renderSelectedDateDetail();
+      if (calendarViewMode === 'week') renderSelectedDateDetail();
       renderWeeklyPlanAndRecommendations();
 
       if (!document.getElementById('view-analysis').classList.contains('hidden')) {
@@ -2933,7 +3043,7 @@
       showToast('식단 기록이 삭제되었습니다. 🗑️');
     }
 
-    // --- Skin Symptom Modal (Feature 1) ---
+    // --- Skin Symptom Modal ---
     function openSymptomModal(dateStr = selectedDateStr) {
       const modal = document.getElementById('modal-symptom');
       const dateInput = document.getElementById('input-symptom-date');
@@ -2951,7 +3061,7 @@
         severitySlider.value = existing.severity;
         notesInput.value = existing.notes || '';
         tagChecks.forEach(chk => {
-          chk.checked = existing.tags.includes(chk.value);
+          chk.checked = (existing.tags || []).includes(chk.value);
         });
       } else {
         severitySlider.value = 2;
@@ -2988,7 +3098,7 @@
       else severityText.className = 'font-bold text-pink-600 text-sm';
     }
 
-    function saveSymptomFromModal() {
+    async function saveSymptomFromModal() {
       const dateInput = document.getElementById('input-symptom-date');
       const severitySlider = document.getElementById('input-symptom-severity');
       const notesInput = document.getElementById('input-symptom-notes');
@@ -3002,16 +3112,17 @@
         if (chk.checked) tags.push(chk.value);
       });
 
-      symptomsData[dateStr] = {
+      const symptomObj = {
         severity,
         tags,
         notes
       };
+      symptomsData[dateStr] = symptomObj;
 
-      saveSymptomsData();
+      await persistSymptom(dateStr, symptomObj);
       closeSymptomModal();
       renderCalendar();
-      renderSelectedDateDetail();
+      if (calendarViewMode === 'week') renderSelectedDateDetail();
       renderWeeklyPlanAndRecommendations();
 
       if (!document.getElementById('view-analysis').classList.contains('hidden')) {
@@ -3044,8 +3155,8 @@
     }
 
     // --- Wire Event Listeners on DOM Load ---
-    document.addEventListener('DOMContentLoaded', () => {
-      loadData();
+    document.addEventListener('DOMContentLoaded', async () => {
+      await loadData();
       loadMenuPreferences();
       renderCalendar();
       renderSelectedDateDetail();
@@ -3063,16 +3174,12 @@
         showToast('새로운 추천 식단을 불러왔습니다! 🥗', '🔄');
       });
 
-
-      // Top Header Camera Button: triggers camera / photo library directly
+      // Photo Box Click
       const photoInput = document.getElementById('input-meal-photo');
-      
-      // Photo preview box also triggers photoInput on tap
       document.getElementById('photo-preview-box')?.addEventListener('click', () => {
         photoInput?.click();
       });
 
-      // Favorite toggle button
       document.getElementById('btn-toggle-favorite-current')?.addEventListener('click', () => {
         const name = document.getElementById('input-meal-name')?.value.trim();
         if (name) toggleFavoriteMenu(name);
@@ -3171,7 +3278,6 @@
         }
       });
 
-
       // Tab Events
       document.getElementById('tab-calendar')?.addEventListener('click', () => switchTab('calendar'));
       document.getElementById('tab-analysis')?.addEventListener('click', () => switchTab('analysis'));
@@ -3230,6 +3336,14 @@
         if (calendarViewMode === 'week') renderSelectedDateDetail();
       });
 
+      // Calendar Title Click in Week Mode: Returns to Month View
+      document.getElementById('calendar-title')?.addEventListener('click', () => {
+        if (calendarViewMode === 'week') {
+          calendarViewMode = 'month';
+          renderCalendar();
+        }
+      });
+
       // View Mode Toggle (Month vs Week)
       document.getElementById('btn-calendar-view-mode')?.addEventListener('click', () => {
         calendarViewMode = (calendarViewMode === 'month') ? 'week' : 'month';
@@ -3256,7 +3370,6 @@
         if (e.touches && e.touches[0]) {
           const diffX = e.touches[0].clientX - touchStartX;
           const diffY = e.touches[0].clientY - touchStartY;
-          // If vertical scroll dominant, cancel swipe back
           if (Math.abs(diffY) > Math.abs(diffX) && Math.abs(diffY) > 12) {
             isSwipeBackCandidate = false;
           }
@@ -3269,25 +3382,28 @@
         if (e.changedTouches && e.changedTouches[0]) {
           const diffX = e.changedTouches[0].clientX - touchStartX;
           const diffY = e.changedTouches[0].clientY - touchStartY;
-          // Swipe from left to right (diffX > 45px and predominantly horizontal)
           if (diffX > 45 && Math.abs(diffX) > Math.abs(diffY) * 1.2) {
             calendarViewMode = 'month';
             renderCalendar();
             showToast('월간 캘린더로 돌아왔습니다. 📅', '‹');
           }
         }
-      }, { passive: true });
+      });
 
       // Quick Meal Openers
       document.getElementById('btn-floating-add-meal')?.addEventListener('click', () => toggleMealModal());
       
       // Quick Symptom Openers
-            document.getElementById('btn-log-symptom-view2')?.addEventListener('click', () => openSymptomModal('2026-10-28'));
+      document.getElementById('btn-log-symptom-view2')?.addEventListener('click', () => {
+        const now = new Date();
+        const yyyy = now.getFullYear();
+        const mm = String(now.getMonth() + 1).padStart(2, '0');
+        const dd = String(now.getDate()).padStart(2, '0');
+        openSymptomModal(`${yyyy}-${mm}-${dd}`);
+      });
 
       // Modal Closers
       document.getElementById('btn-close-modal-meal')?.addEventListener('click', closeMealModal);
-
-      
       document.getElementById('btn-close-modal-symptom')?.addEventListener('click', closeSymptomModal);
 
       // Meal Save & Delete
@@ -3320,7 +3436,7 @@
         document.getElementById(id)?.addEventListener('change', updateLiveScore);
       });
 
-      // Time Input Change (auto check late night if >= 21:00 or < 05:00, update time slot icon)
+      // Time Input Change
       document.getElementById('input-meal-time')?.addEventListener('input', (e) => {
         const isLate = checkIsLateNightFromTime(e.target.value);
         const chkLate = document.getElementById('chk-latenight');
@@ -3362,11 +3478,7 @@
           e.target.value = '';
         }
       });
-
-
-
-      // Reset Data Button (Safe confirmation in-toast)
-          });
+    });
   </script>
 </body>
 </html>
